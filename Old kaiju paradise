@@ -1,0 +1,107 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Kaiju paradise script by etbrolol12",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Etbrolol12 hub",
+   LoadingSubtitle = "by etbrolol12",
+   ShowText = "Rayfield", -- for mobile users to unhide rayfield, change if you'd like
+   Theme = "Default", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from warning when the script has a version mismatch with the interface
+
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "Etbrolol12 hub"
+   },
+
+   Discord = {
+      Enabled = false, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "noinvitelink", -- The Discord invite code, do not include discord.gg/. E.g. discord.gg/ ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the discord every time they load it up
+   },
+
+   KeySystem = false, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided", -- Use this to tell the user how to get a key
+      FileName = "Key", -- It is recommended to use something unique as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"Hello"} -- List of keys that will be accepted by the system, can be RAW file links (pastebin, github etc) or simple strings ("hello","key22")
+   }
+})
+
+local MainTab = Window:CreateTab("Home", nil) -- Title, Image
+local MainSection = MainTab:CreateSection("Main")
+
+Rayfield:Notify({
+   Title = "Executed the script",
+   Content = "Cheesebuger nipple shooter",
+   Duration = 4.0,
+   Image = nil,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "anti infection",
+   Callback = function()
+       local transfurParts = workspace:FindFirstChild("TransfurParts")
+if transfurParts then
+    transfurParts:Destroy()
+    print("transfurParts folder deleted successfully.")
+    else
+    warn("transfurParts folder not found in workspace.")
+    end
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "Cilent bring enemy team CAN HIT",
+   Callback = function()
+         loadstring(game:HttpGet("https://pastebin.com/raw/HGipxc1g",true))()
+
+   end,
+})
+
+local OtherTab = Window:CreateTab("Player", nil) -- Title, Image
+local OtherSection = OtherTab:CreateSection("Player")
+
+local Slider = OtherTab:CreateSlider({
+   Name = "WalkSpeed slider not working idk",
+   Range = {0, 300},
+   Increment = 1,
+   Suffix = "U DAMN FAST",
+   CurrentValue = 16,
+   Flag = "example",
+   Callback = function(Value)
+      local player = game.Players.LocalPlayer
+      local character = player.Character or player.CharacterAdded:Wait()
+      local humanoid = character:FindFirstChildOfClass("Humanoid")
+      if humanoid then
+         humanoid.WalkSpeed = Value
+      end
+   end,
+})
+
+local Button = OtherTab:CreateButton({
+   Name = "Fly script not by me",
+   Callback = function()
+   loadstring(game:HttpGet('https://pastebin.com/raw/HKPm33Pq'))()
+            
+    end,
+})
+
+local AdminTab = Window:CreateTab("Admin", nil) -- Title, Image
+local OtherSection = AdminTab:CreateSection("Admin scripts not by me")
+
+local Button = AdminTab:CreateButton({
+   Name = "infinite yield",
+   Callback = function()
+   loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+   end,
+})
